@@ -1,17 +1,17 @@
 # Star Wars: The Force Unleashed – Split-Screen Co-op Mod (PC)
 
-> ## ⚠️ Compatibility: GOG version 1.2 ONLY
+> ## ⚠️ Compatibility: GOG version 1.2 and Steam
 >
-> This mod works **only** with the **GOG** release of *Star Wars: The Force Unleashed – Ultimate Sith Edition*, **version 1.2**.
-> It is **not** compatible with **Steam**, any other storefront, or any other version of the game **yet** - please don't install it on those.
+> This mod works with the **GOG** release of *Star Wars: The Force Unleashed – Ultimate Sith Edition*, **version 1.2**, and (since v1.2 of the mod) with the **Steam** release.
+> It is **not** compatible with any other storefront (EA app / Origin), the retail disc, or any other version of the game **yet** - please don't install it on those.
 
 > **Made for controllers.** Both players play with a gamepad. PC (mouse and keyboard) controls for Player 2 are **not implemented yet**.
 >
-> **You need your own copy of the game.** This mod contains no game files. It works only with the **GOG** release of *Star Wars: The Force Unleashed – Ultimate Sith Edition*, **v1.2** (see above). At every start the mod checks that your `SWTFU.exe` contains the game code it was built for. On any other version it switches itself off and the game runs normally.
+> **You need your own copy of the game.** This mod contains no game files. It works with the **GOG** (v1.2) and **Steam** releases of *Star Wars: The Force Unleashed – Ultimate Sith Edition* (see above). At every start the mod checks that your `SWTFU.exe` contains the game code it was built for (on Steam it checks again once Steam has unlocked the game). On any other version it switches itself off and the game runs normally.
 >
 > **PlayStation controllers work.** The mod reads Xbox-style (XInput) pads, so a DualShock 4 / DualSense needs Steam Input or DS4Windows. See [Controllers](#controllers).
 
-Two players play the whole story campaign together on one PC, each with their own half of the screen and their own camera. Built for the GOG release (Ultimate Sith Edition, v1.2) and tested on a ROG Ally connected to a TV.
+Two players play the whole story campaign together on one PC, each with their own half of the screen and their own camera. Built for the GOG release (Ultimate Sith Edition, v1.2), also works on the Steam release, and tested on a ROG Ally connected to a TV.
 
 **Download:** get the newest zip from the [Releases page](../../releases/latest).
 
@@ -67,7 +67,7 @@ Spawning notes:
 - **Co-op death rule.** A player whose health runs out is *downed*: his half goes dark for 10 seconds, then he comes back next to the other player with full health. If both players go down, the game restarts from the checkpoint.
 - **Plug-and-play controllers.** Players follow the controllers that are connected, not fixed slots. A ROG Ally turning off its built-in controller when a Bluetooth pad connects does not mix up who is Player 1.
 - **1080p full screen**, widescreen, on a TV or the handheld screen.
-- **Large Address Aware (4 GB) patch** for SWTFU.exe so spawns from other levels fit in memory (a backup of the original exe is kept).
+- **Large Address Aware (4 GB) patch** for SWTFU.exe (GOG only) so spawns from other levels fit in memory (a backup of the original exe is kept). Steam's copy protection refuses a patched exe, so the Steam copy is left untouched and runs with the normal 2 GB.
 - **Each half draws its own player's surroundings**, so the two views never mix: no flicker, no giant pieces of the level floating into the picture.
 
 ## Controllers
@@ -76,26 +76,33 @@ The mod uses **XInput** (Xbox-style) controllers:
 
 - **Xbox controllers** (wired or Bluetooth), the **ROG Ally's built-in controls**, and other XInput pads work directly.
 - **PlayStation DualShock 4 / DualSense**: Windows does not show these as XInput by itself. Use one of these:
-  1. **Steam Input** (easiest): add `SWTFU.exe` to Steam as a *non-Steam game*, start it from Steam, and enable PlayStation Configuration Support in Steam's controller settings.
+  1. **Steam Input** (easiest): enable PlayStation Configuration Support in Steam's controller settings. With the Steam version that is all you need; with the GOG version, first add `SWTFU.exe` to Steam as a *non-Steam game* and start it from Steam.
   2. **DS4Windows** (free): run it before starting the game. It makes the PlayStation pad look like an Xbox controller.
 
   Button names in this README use Xbox labels: **A = Cross, B = Circle, X = Square, Y = Triangle, RB = R1, LB = L1, BACK = Share/Create, START = Options.**
 
 ## Installing
 
-1. Own and install the **GOG** version of *Star Wars: The Force Unleashed – Ultimate Sith Edition* (v1.2). Other versions are not supported yet.
+1. Own and install the **GOG** (v1.2) or **Steam** version of *Star Wars: The Force Unleashed – Ultimate Sith Edition*. Other versions are not supported yet.
 2. Extract the contents of the zip **into your game folder** (the folder that contains `SWTFU.exe`). You should then have `dinput8.dll`, `INSTALL.bat` and the `coop` and `tools` folders next to `SWTFU.exe`.
+   - **Steam:** right-click the game in your library → *Manage* → *Browse local files* to open that folder (usually `C:\Program Files (x86)\Steam\steamapps\common\Star Wars The Force Unleashed`).
 3. Double-click `INSTALL.bat` once. It:
-   - applies the 4 GB memory patch to `SWTFU.exe` (a backup is kept as `SWTFU.exe.before_4gb`),
+   - applies the 4 GB memory patch to `SWTFU.exe` on GOG (a backup is kept as `SWTFU.exe.before_4gb`; Steam copies are never patched),
    - switches the game to controller mode,
    - sets full screen at 1080p (or the screen's size if it is smaller).
 
    If it says the game config folder was not found, start the game once, quit, and run `INSTALL.bat` again.
-4. Connect two controllers and start the game as usual.
+4. Connect two controllers and start the game:
+   - **GOG:** start the game as usual.
+   - **Steam:** double-click `PLAY_STEAM.bat` in the game folder - it goes straight into the game. Starting from your Steam library works too, but then you first click *Play* in the game's small launcher window.
+
+   The first time you start the Steam version, Steam may install DirectX / Visual C++ and ask for Windows admin permission - click Yes.
 
 **Updating from an older version:** extract the new zip over the old files (say yes to replace) and run `INSTALL.bat` again.
 
 **Uninstall:** run `UNINSTALL.bat` (deletes `dinput8.dll` and puts the original `SWTFU.exe` back). Your saves are not touched.
+
+**Steam - "Verify integrity of game files":** Steam may remove `dinput8.dll` when it verifies or updates the game. Just extract the zip again (and run `INSTALL.bat`).
 
 ## Logs and troubleshooting
 
@@ -110,6 +117,8 @@ The mod uses **XInput** (Xbox-style) controllers:
 - Clone Trooper as a spawnable AI enemy/friend is not available yet. The PC game only has the clone trooper as a player costume, which you can still pick in MY COSTUME.
 
 ## Version history
+
+- **v1.2** (1 Dec 2026): **Steam version supported** (tested with two controllers: split screen, own cameras and HUDs, no flicker). New `PLAY_STEAM.bat` starts the Steam copy straight into the game. The 4 GB patch is skipped on Steam. Player 1's camera now re-attaches to him after he falls into an abyss, and MY COSTUME no longer stops with "costume limit for this level".
 
 - **v1.1** (19 Nov 2026): split-screen drawing fixed (no flicker, no giant black walls or floating pieces of the level, players and walls no longer vanish), screens above 1080p (e.g. a 4K TV) switched to the game's size while it runs, saber and Player 2 fixes.
 - **v1.0** (11 Nov 2026): first release.
