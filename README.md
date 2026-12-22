@@ -4,6 +4,8 @@
 >
 > This mod works with the **GOG** release of *Star Wars: The Force Unleashed – Ultimate Sith Edition*, **version 1.2**, and (since v1.2 of the mod) with the **Steam** release.
 > It is **not** compatible with any other storefront (EA app / Origin), the retail disc, or any other version of the game **yet** - please don't install it on those.
+>
+> **No external 60 FPS patch needed!** Remove any old external 60 FPS patch (on Steam, verify integrity of game files) and use the built-in **FPS MODE** in the Mod Menu instead.
 
 > **Made for controllers.** Both players play with a gamepad. PC (mouse and keyboard) controls for Player 2 are **not implemented yet**.
 >
@@ -11,7 +13,7 @@
 >
 > **PlayStation controllers work.** The mod reads Xbox-style (XInput) pads, so a DualShock 4 / DualSense needs Steam Input or DS4Windows. See [Controllers](#controllers).
 
-Two players play the whole story campaign together on one PC, each with their own half of the screen and their own camera. Built for the GOG release (Ultimate Sith Edition, v1.2), also works on the Steam release, and tested on a ROG Ally connected to a TV.
+Two players play the whole story campaign together on one PC, each with their own half of the screen, their own camera, and their own 3D audio listener. Built for the GOG release (Ultimate Sith Edition, v1.2), also works on the Steam release, and tested on a ROG Ally connected to a TV.
 
 **Download:** get the newest zip from the [Releases page](../../releases/latest).
 
@@ -36,11 +38,15 @@ Two players play the whole story campaign together on one PC, each with their ow
 | BRING PLAYER x TO ME | Moves the other player next to you |
 | SPAWN FRIEND > | Spawns a character that fights **on your side** (troopers, rebels, creatures, droids, bosses) |
 | SPAWN ENEMY > | Spawns a character that fights **against you** |
-| MY COSTUME > | Changes **your** costume only (each player can wear a different one) |
+| MY COSTUME > | Changes **your** costume only (each player can wear a different one; older packs auto-unload so you never hit the level limit) |
 | NEAREST ENEMY -> FRIEND | Makes the closest enemy fight for you |
 | ALL NEAR ENEMIES -> FRIENDS | Makes every nearby enemy fight for you |
-| FRIENDLY FIRE: ON/OFF | **Off by default.** When off, the players can't hurt or Force-grab each other |
+| FRIENDLY FIRE: ON/OFF | **Off by default.** When off, players can't hurt or target each other. When on, players can target, Force Grip, Lightning, and Push each other |
 | UNLOCK EVERYTHING: ON/OFF | All Force powers, upgrades, combos, talents, costumes and crystals for both players. Made to keep saving normally |
+| FPS MODE | Built-in physics-safe 3-tier FPS toggle: **30 FPS (VANILLA)**, **60 FPS (30 EACH)**, or **120 FPS (60 EACH)** with safe 30 Hz Havok physics (no `SWTFU.exe` edits) |
+| BOSS NORMAL P1 CAM | Forces the normal third-person gameplay camera for Player 1 during boss fights |
+| MY CAM SENSITIVITY | Independent per-player camera turning speed (`50%–300%`) |
+| MY CAM ZOOM | Independent per-player camera distance (`45%–250%`, also adjustable live with D-pad Up / Down) |
 | FULL HEALTH (BOTH) | Refills both players |
 | REMOVE SPAWNED | Removes everything you spawned |
 | CLOSE | Closes the menu |
@@ -54,6 +60,7 @@ Spawning notes:
 
 | Combo | What it does |
 |---|---|
+| **D-pad Up / Down** (during gameplay) | Zoom your own camera in or out live (`45%–250%`, independent per player) |
 | Both players hold **BACK** for 2 seconds | Swap Player 1 and Player 2 controllers |
 | Player 1 holds **BACK + START** for 3 seconds (or keyboard **F7**) | Emergency: switch co-op off (back to normal single player) and on again |
 | **START** on either controller | Pause |
@@ -62,6 +69,9 @@ Spawning notes:
 ## Features
 
 - **Split screen for the whole campaign.** Vertical by default (horizontal with F8). Each half shows its own player's camera.
+- **Built-in physics-safe 60 / 120 FPS mode.** Switch between `30 FPS (VANILLA)`, `60 FPS (30 EACH)`, and `120 FPS (60 EACH)` live in the Mod Menu with safe 30 Hz Havok physics (no floating/ragdoll/cloth bugs, 100% GOG + Steam safe).
+- **Independent Player 2 3D audio.** Player 2 has his own 3D audio listener so he hears his own lightsaber, Force Lightning, Force Push, and combat SFX at full volume even when far away from Player 1.
+- **Boosted & independent per-player camera controls.** Independent camera sensitivity (vanilla slider halfway = old vanilla max, full = `2.0x`) and live D-pad camera zoom (`45%–250%`) per player.
 - **Each player has his own HUD.** You get the game's own health and Force bars, and the target box shows what your Force powers will grab.
 - **Cutscenes play full screen.** Short in-game moments stay split. Interactive boss moments (button prompts) go full screen for the player doing them when only the boss is left. If other enemies are still around, the split stays so the other player can keep fighting.
 - **Co-op death rule.** A player whose health runs out is *downed*: his half goes dark for 10 seconds, then he comes back next to the other player with full health. If both players go down, the game restarts from the checkpoint.
@@ -112,14 +122,12 @@ The mod uses **XInput** (Xbox-style) controllers:
 ## Known limitations
 
 - Player 2 can't use mouse and keyboard yet.
-- When a player uses Force Push, a faint see-through trace of the other player's view can show in his half for a moment.
-- When the players are far apart, a lightsaber can drift out of its player's hand; it snaps back once you get closer again.
 - Clone Trooper as a spawnable AI enemy/friend is not available yet. The PC game only has the clone trooper as a player costume, which you can still pick in MY COSTUME.
 
 ## Version history
 
+- **v1.3** (22 Dec 2026): **Built-in physics-safe 60/120 FPS mode**, **independent Player 2 3D audio listener**, **boosted & independent per-player camera sensitivity**, **live per-player D-pad camera zoom**, **Boss Fight Normal P1 Camera toggle**, and **automatic FIFO costume unloading + P2 costume persistence**. Fixed Force Lightning visual detachment, Force Push cross-player ghosting, lightsaber detachment during jumps/swings/far-apart play, TIE Factory giant grey/black block glitches, 60/120 FPS & post-cutscene control mix-ups, far-apart Mod Menu close crashes (including 2 GB Steam), Friendly Fire ON player-to-player targeting, identical-camera ("same screen") bug on costume swaps, `SWTFU Launcher.exe` log clobbering, and far-apart portal-seam flickers.
 - **v1.2** (1 Dec 2026): **Steam version supported** (tested with two controllers: split screen, own cameras and HUDs, no flicker). New `PLAY_STEAM.bat` starts the Steam copy straight into the game. The 4 GB patch is skipped on Steam. Player 1's camera now re-attaches to him after he falls into an abyss, and MY COSTUME no longer stops with "costume limit for this level".
-
 - **v1.1** (19 Nov 2026): split-screen drawing fixed (no flicker, no giant black walls or floating pieces of the level, players and walls no longer vanish), screens above 1080p (e.g. a 4K TV) switched to the game's size while it runs, saber and Player 2 fixes.
 - **v1.0** (11 Nov 2026): first release.
 
